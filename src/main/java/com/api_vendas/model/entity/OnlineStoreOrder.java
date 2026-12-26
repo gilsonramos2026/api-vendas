@@ -1,5 +1,6 @@
 package com.api_vendas.model.entity;
 
+import com.api_vendas.model.enums.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -62,6 +63,11 @@ public class OnlineStoreOrder {
 
     @Column(name = "delivery_date")
     private LocalDate deliveryDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_status", nullable = false, length = 30)
+    @Builder.Default
+    private PaymentStatus paymentStatus = PaymentStatus.PENDING;
 
     @OneToMany(mappedBy = "onlineStoreOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
