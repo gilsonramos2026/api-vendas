@@ -1,0 +1,4 @@
+CREATE TABLE access (
+    id BIGSERIAL PRIMARY KEY,
+    description VARCHAR(100) NOT NULL UNIQUE
+);
