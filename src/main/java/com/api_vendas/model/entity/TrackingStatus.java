@@ -1,5 +1,6 @@
 package com.api_vendas.model.entity;
 
+import com.api_vendas.model.enums.DeliveryStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -26,11 +27,11 @@ public class TrackingStatus {
     @Column(name = "state", length = 2)
     private String state;
 
-    @Column(name = "status", nullable = false, length = 80)
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 30)
+    private DeliveryStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "online_store_order_id", nullable = false)
     private OnlineStoreOrder onlineStoreOrder;
 }
-
