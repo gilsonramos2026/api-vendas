@@ -1,5 +1,6 @@
 package com.api_vendas.model.entity;
 
+import com.api_vendas.model.enums.InvoiceType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,8 +24,9 @@ public class SalesInvoice {
     @Column(name = "series", length = 20)
     private String series;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "type", length = 30)
-    private String type;
+    private InvoiceType type;
 
     @Column(name = "xml", columnDefinition = "TEXT")
     private String xml;
